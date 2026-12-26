@@ -14,6 +14,12 @@ A standalone 60 FPS desktop island HUD for **Linux** (`GTK4` + `OpenGL ES 3.2` +
 | :---: | :---: |
 | <img src="docs/screenshots/style-studio.png" alt="Style Studio with 14 themes, opacity, blur, glow, and dock controls" width="420" /> | <img src="docs/screenshots/mini-games.png" alt="Mouse-native Breaker mini-game inside the pill" width="420" /> |
 
+### All 14 Built-In Themes
+
+<p align="center">
+  <img src="docs/screenshots/themes-gallery.png" alt="All 14 Dynamic Pill themes: 7 Neutral & Dark Studio Glass and 7 Colour Gradients" width="840" />
+</p>
+
 ## Features
 
 - **Real Optical Glassmorphism (`#version 300 es`)**:
