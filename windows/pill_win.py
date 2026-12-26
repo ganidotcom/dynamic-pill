@@ -312,9 +312,9 @@ class DynamicPillWindow(QWidget):
         self.win_y = max(min_y, min(max_y, self.win_y))
 
     def _pill_rect(self) -> QRectF:
-        pw = self.springs.get("w")
-        ph = self.springs.get("h")
-        cx = self.springs.get("cx")
+        pw = self.springs["w"].value
+        ph = self.springs["h"].value
+        cx = self.springs["cx"].value
         return QRectF(cx - pw * 0.5, PILL_TOP_Y, pw, ph)
 
     def _sync_targets(self) -> None:
@@ -372,9 +372,9 @@ class DynamicPillWindow(QWidget):
             if self.games.scores != prev_best:
                 self.config.set("game_scores", dict(self.games.scores))
 
-        self.springs.step(dt)
+        self.springs.step_all(dt)
         if not self._dragging:
-            wx, wy = self.springs.get("wx"), self.springs.get("wy")
+            wx, wy = self.springs["wx"].value, self.springs["wy"].value
             if abs(wx - self.x()) > 0.5 or abs(wy - self.y()) > 0.5:
                 self.move(int(round(wx)), int(round(wy)))
                 self.win_x, self.win_y = wx, wy
@@ -572,10 +572,10 @@ class DynamicPillWindow(QWidget):
         p.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform, True)
 
         pr = self._pill_rect()
-        rad = min(self.springs.get("r"), pr.height() * 0.5, pr.width() * 0.5)
+        rad = min(self.springs["r"].value, pr.height() * 0.5, pr.width() * 0.5)
         theme = self._theme()
         now = time.monotonic() - self._t0
-        hover_amt = self.springs.get("hover")
+        hover_amt = self.springs["hover"].value
 
         # 1. Orbiting Gemini-style hover comet glow (fits strictly inside PILL_TOP_Y=24 headroom)
         if self.config.get("hover_glow") and hover_amt > 0.02:

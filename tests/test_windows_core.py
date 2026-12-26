@@ -75,8 +75,15 @@ class WindowsCoreTests(unittest.TestCase):
 
         app = QApplication.instance() or QApplication([])
         win = DynamicPillWindow(initial_tab="style", initial_theme="cyber")
-        win.toggle_expand()
+        win.show()
         win._on_frame()
+        pix = win.grab()
+        self.assertFalse(pix.isNull())
+        win.toggle_expand()
+        for tab in ("media", "controls", "focus", "games", "style"):
+            win.config.set("active_tab", tab)
+            win._on_frame()
+            self.assertFalse(win.grab().isNull())
         win.close()
         app.processEvents()
 
