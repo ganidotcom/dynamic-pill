@@ -1,6 +1,6 @@
-# Dynamic Pill — Standalone Optical Glass HUD for Linux
+# Dynamic Pill — Standalone Optical Glass HUD (Linux & Windows)
 
-A standalone 60 FPS desktop island HUD (`GTK4` + `OpenGL ES 3.2` + `XWayland RGBA`) featuring real wallpaper-synced optical glassmorphism with **zero screen-recording indicator** and **zero focus stealing**.
+A standalone 60 FPS desktop island HUD for **Linux** (`GTK4` + `OpenGL ES 3.2` + `XWayland RGBA`) and **Windows 10/11** (`PySide6` + `Win32` + wallpaper-synced optical blur) with **zero screen-recording indicator** and **zero focus stealing**.
 
 > Built by **ganidotcom** with the help of AI.
 
@@ -51,6 +51,16 @@ Works out of the box on **GNOME** (Wayland via XWayland, or X11) across Debian, 
 
 ## Install & Usage
 
+### Windows 10 / 11 (Standalone `.exe` or Source)
+- **Direct Download**: Grab `DynamicPill-windows-x64.exe` from the [Releases](https://github.com/ganidotcom/dynamic-pill/releases) page and double-click to run (includes System Tray icon and a `Startup` toggle in the `Style` tab).
+- **Run from Source**:
+  ```powershell
+  pip install -r windows\requirements.txt
+  python windows\main_win.py
+  ```
+- **Build Local `.exe`**: Run `windows\build_exe.bat` (outputs `dist\DynamicPill-windows-x64.exe`).
+
+### Linux (`.deb`, `.tar.gz`, or Source)
 ```bash
 ./install.sh
 dynamic-pill --toggle
