@@ -4,6 +4,16 @@ A standalone 60 FPS desktop island HUD for **Linux** (`GTK4` + `OpenGL ES 3.2` +
 
 > Built by **ganidotcom** with the help of AI.
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/compact-glow.png" alt="Compact floating pill with orbiting hover glow and live net speed" width="520" />
+</p>
+
+| Style Studio (14 Themes & Optical Glass) | Built-In Glass Mini-Games (`Breaker` / `Flappy` / `Snake`) |
+| :---: | :---: |
+| <img src="docs/screenshots/style-studio.png" alt="Style Studio with 14 themes, opacity, blur, glow, and dock controls" width="420" /> | <img src="docs/screenshots/mini-games.png" alt="Mouse-native Breaker mini-game inside the pill" width="420" /> |
+
 ## Features
 
 - **Real Optical Glassmorphism (`#version 300 es`)**:
