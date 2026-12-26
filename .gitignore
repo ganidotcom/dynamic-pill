@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.qa_*.png
+.pytest_cache/
+.venv/
+*.egg-info/
